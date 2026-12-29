@@ -1,0 +1,897 @@
+/* ============================================================================
+ * Exile Atlas In-Game Overlay Modes & Hideout Session Recap
+ * Shared obsidian & antique-gold design tokens with style.css.
+ * ========================================================================== */
+
+/* --- 1. Workstation Overlay Mode (?overlay=1 | ?overlay=workstation) --- */
+html.overlay-workstation,
+body.overlay-workstation {
+  background: transparent !important;
+}
+body.overlay-workstation #buildMedallion,
+body.overlay-workstation #topbar {
+  background: rgba(8, 11, 19, 0.88);
+  backdrop-filter: blur(16px) saturate(1.3);
+  border-color: var(--line-button, rgba(214, 178, 118, 0.36));
+}
+body.overlay-workstation #map {
+  background: transparent;
+}
+/* Native window opacity already composites the entire surface once. */
+html.nativeWorkstation #map::before {
+  opacity: 1;
+}
+.ovHidePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 9px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--gold-bright, #f8de9d);
+  border: 1px solid var(--line-gold, rgba(236, 194, 126, 0.52));
+  background: rgba(236, 194, 126, 0.12);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.ovHidePill:hover {
+  background: rgba(236, 194, 126, 0.22);
+  border-color: rgba(240, 200, 120, 0.72);
+}
+.ovHidePill kbd {
+  font: 600 0.68rem/1 var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(236, 194, 126, 0.36);
+  color: #f5dfb0;
+}
+
+/* --- 2. Standalone Frameless Modes (?overlay=verdict | ask | toast) --- */
+html.overlay-standalone,
+body.overlay-standalone {
+  background: transparent !important;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+body.overlay-standalone > #hudTopBar,
+body.overlay-standalone #topbar,
+body.overlay-standalone > main,
+body.overlay-standalone > #gemTip,
+body.overlay-standalone > dialog {
+  display: none !important;
+}
+
+#overlayRoot {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 10px;
+  pointer-events: none;
+  z-index: 9999;
+}
+body.overlay-mode-verdict #overlayRoot,
+body.overlay-mode-ask #overlayRoot {
+  align-items: center;
+  justify-content: center;
+}
+body.overlay-mode-toast #overlayRoot {
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 18px 22px;
+}
+
+/* --- Shared Obsidian & Antique-Gold Card Shell --- */
+.ovCard {
+  pointer-events: auto;
+  width: 100%;
+  background: linear-gradient(180deg, rgba(11, 14, 22, 0.95) 0%, rgba(7, 9, 15, 0.97) 100%);
+  border: 1px solid var(--line-button, rgba(236, 194, 126, 0.38));
+  border-radius: 12px;
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  color: #e6eaf4;
+  overflow: hidden;
+  backdrop-filter: blur(18px) saturate(1.3);
+}
+.ovCard.rarity-normal {
+  border-color: rgba(200, 206, 218, 0.35);
+}
+.ovCard.rarity-magic {
+  border-color: rgba(126, 166, 255, 0.45);
+}
+.ovCard.rarity-rare {
+  border-color: rgba(236, 194, 126, 0.52);
+}
+.ovCard.rarity-unique {
+  border-color: rgba(223, 123, 57, 0.56);
+}
+
+/* --- 3. Loot + Crafting Verdict Card (?overlay=verdict) --- */
+.ovVerdictCard {
+  max-width: 430px;
+  max-height: calc(100vh - 20px);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.ovHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.02);
+  -webkit-app-region: drag;
+}
+.ovHeader button,
+.ovHeader input,
+.ovHeader select {
+  -webkit-app-region: no-drag;
+}
+.ovTitleWrap {
+  min-width: 0;
+  flex: 1;
+}
+.ovEyebrowRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 3px;
+}
+.ovBrandMark {
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ecc27e;
+}
+.ovSlotBadge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #cfd6e3;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.ovSlotSwitch {
+  display: inline-flex;
+  gap: 3px;
+}
+.ovSlotBtn {
+  padding: 1px 6px;
+  font-size: 0.68rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: #9ba6b9;
+}
+.ovSlotBtn.on {
+  color: #ecc27e;
+  border-color: rgba(236, 194, 126, 0.48);
+  background: rgba(236, 194, 126, 0.12);
+}
+.ovItemName {
+  font-family: var(--font-display, "Cinzel", Georgia, serif);
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.22;
+  margin: 0;
+  word-break: break-word;
+}
+.ovItemName.rarity-normal {
+  color: #dce1eb;
+}
+.ovItemName.rarity-magic {
+  color: #8eb4ff;
+}
+.ovItemName.rarity-rare {
+  color: #f6d878;
+}
+.ovItemName.rarity-unique {
+  color: #e98845;
+}
+.ovItemMeta {
+  font-size: 0.76rem;
+  color: #99a4b7;
+  margin-top: 2px;
+}
+.ovCloseBtn {
+  padding: 2px 7px;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  color: #9ba6b9;
+  border-color: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.03);
+}
+.ovCloseBtn:hover {
+  color: #f7edda;
+}
+
+.ovBody {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Verdict Pill + 1-line guidance banner */
+.ovVerdictRow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.ovVerdictPill {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+.ovVerdictPill.upgrade {
+  background: rgba(67, 198, 128, 0.16);
+  color: #6ee7a8;
+  border: 1px solid rgba(67, 198, 128, 0.42);
+}
+.ovVerdictPill.craftable {
+  background: rgba(236, 194, 126, 0.16);
+  color: #f4ce8d;
+  border: 1px solid rgba(236, 194, 126, 0.45);
+}
+.ovVerdictPill.sidegrade {
+  background: rgba(140, 166, 210, 0.14);
+  color: #b7c8e4;
+  border: 1px solid rgba(140, 166, 210, 0.34);
+}
+.ovVerdictPill.vendor {
+  background: rgba(232, 92, 92, 0.15);
+  color: #f58f8f;
+  border: 1px solid rgba(232, 92, 92, 0.38);
+}
+.ovVerdictPill.unique {
+  background: rgba(233, 136, 69, 0.16);
+  color: #f2a266;
+  border: 1px solid rgba(233, 136, 69, 0.42);
+}
+.ovGuidance {
+  font-size: 0.78rem;
+  color: #cdd5e2;
+  line-height: 1.3;
+}
+
+/* Primary Delta Row (DPS / EHP / Max Hit) */
+.ovDeltaGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.ovStatCell {
+  padding: 8px 9px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.ovStatCell small {
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8f9bb0;
+  margin-bottom: 2px;
+}
+.ovStatVal {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+.ovStatVal.pos {
+  color: #6ee7a8;
+}
+.ovStatVal.neg {
+  color: #f58686;
+}
+.ovStatVal.muted {
+  color: #9ba6b9;
+}
+.ovStatSub {
+  display: block;
+  font-size: 0.71rem;
+  color: #8e9aad;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Secondary stat shifts */
+.ovChipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.ovMiniChip {
+  font-size: 0.71rem;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.03);
+  color: #c2cbd9;
+}
+.ovMiniChip.pos {
+  color: #7ee8b0;
+  border-color: rgba(110, 231, 168, 0.28);
+  background: rgba(67, 198, 128, 0.08);
+}
+.ovMiniChip.neg {
+  color: #f59494;
+  border-color: rgba(232, 92, 92, 0.28);
+  background: rgba(232, 92, 92, 0.08);
+}
+
+/* Build Tag-Signature Match Pill Row */
+.ovTagMatchBox {
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: rgba(236, 194, 126, 0.055);
+  border: 1px solid rgba(236, 194, 126, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ovTagMatchHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ovTagMatchTitle {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ecc27e;
+  flex-shrink: 0;
+}
+.ovTagMatchNote {
+  font-size: 0.72rem;
+  color: #cdd6e5;
+  line-height: 1.25;
+}
+.ovTagMatchNote.is-zero-dps {
+  color: #f5d89e;
+  font-weight: 560;
+}
+.ovTagMatchPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.ovTagPill {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(236, 194, 126, 0.36);
+  background: rgba(236, 194, 126, 0.11);
+  color: #f4d9a6;
+}
+.ovTagPill[data-cov="verified"] {
+  border-color: rgba(102, 224, 162, 0.38);
+  background: rgba(67, 198, 128, 0.12);
+  color: #93efc0;
+}
+.ovTagPill[data-cov="conditional"] {
+  border-color: rgba(236, 194, 126, 0.42);
+  background: rgba(236, 194, 126, 0.13);
+  color: #f6dca6;
+}
+.ovTagPill[data-cov="unmodeled"] {
+  border-color: rgba(164, 182, 218, 0.36);
+  background: rgba(146, 166, 206, 0.11);
+  color: #cfdcf4;
+}
+
+/* Open Affixes + Datamined Crafting Odds */
+.ovCraftBox {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.ovCraftHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ovCraftTitle {
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #9aa6ba;
+}
+.ovAffixPills {
+  display: inline-flex;
+  gap: 5px;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+.ovAffixPill {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(236, 194, 126, 0.3);
+  background: rgba(236, 194, 126, 0.09);
+  color: #f0cfa0;
+}
+.ovAffixPill.full {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #9ba6b9;
+}
+.ovAffixPill.corrupt {
+  border-color: rgba(232, 92, 92, 0.38);
+  background: rgba(232, 92, 92, 0.12);
+  color: #f58f8f;
+}
+
+.ovOddsList {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ovOddRow {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+}
+.ovOddKind {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 1px 0;
+  border-radius: 3px;
+  background: rgba(126, 180, 255, 0.14);
+  color: #97c2ff;
+  border: 1px solid rgba(126, 180, 255, 0.25);
+}
+.ovOddKind.suffix {
+  background: rgba(236, 194, 126, 0.14);
+  color: #ecc27e;
+  border-color: rgba(236, 194, 126, 0.28);
+}
+.ovOddMain {
+  min-width: 0;
+}
+.ovOddName {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  color: #dce2ec;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ovOddBarTrack {
+  height: 4px;
+  margin-top: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+.ovOddBarFill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b88e4a 0%, #ecc27e 100%);
+}
+.ovOddPct {
+  text-align: right;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: #f3d49b;
+}
+
+/* Footer actions */
+.ovActions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.015);
+}
+.ovBtnPrimary {
+  background: rgba(236, 194, 126, 0.16);
+  border-color: rgba(236, 194, 126, 0.48);
+  color: #f7dfb3;
+  font-weight: 600;
+}
+.ovBtnPrimary:hover {
+  background: rgba(236, 194, 126, 0.26);
+}
+.ovBtnGhost {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #c8d0de;
+}
+.ovSpacer {
+  flex: 1;
+}
+.ovStatusNote {
+  font-size: 0.74rem;
+  color: #7ee8b0;
+  padding: 0 14px 10px;
+}
+.ovEmptyState {
+  padding: 18px 14px;
+  text-align: center;
+  color: #9ba6b9;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+.ovEmptyState b {
+  color: #ecc27e;
+}
+
+/* --- 4. Quick-Ask Drawer (?overlay=ask) --- */
+.ovAskCard {
+  max-width: 480px;
+  max-height: calc(100vh - 20px);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.ovBuildBadge {
+  font-size: 0.71rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(236, 194, 126, 0.28);
+  background: rgba(236, 194, 126, 0.08);
+  color: #e6c68f;
+}
+.ovAttachChip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(236, 194, 126, 0.36);
+  background: rgba(236, 194, 126, 0.09);
+  font-size: 0.77rem;
+  color: #f4d89e;
+}
+.ovAttachText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ovAttachRemove {
+  padding: 0 6px;
+  font-size: 0.86rem;
+  line-height: 1.3;
+  border-radius: 4px;
+  border-color: rgba(236, 194, 126, 0.3);
+  color: #f4d89e;
+}
+.ovQuickPrompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ovQuickBtn {
+  font-size: 0.74rem;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.035);
+  color: #d1d8e5;
+}
+.ovBackendBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ovBackendSeg {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.ovBackendBtn {
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.03);
+  color: #a5b0c3;
+}
+.ovBackendBtn.on {
+  color: #f5d89e;
+  border-color: rgba(236, 194, 126, 0.5);
+  background: rgba(236, 194, 126, 0.14);
+}
+.ovBackendBtn.offline:not(.on) {
+  opacity: 0.72;
+}
+.ovBackendHint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.71rem;
+  line-height: 1.3;
+  color: #b4bfd1;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.ovBackendHint.connected {
+  color: #bcebd2;
+  background: rgba(67, 198, 128, 0.08);
+  border-color: rgba(110, 231, 168, 0.24);
+}
+.ovBackendHint b {
+  color: #ecc27e;
+  font-weight: 600;
+}
+.ovHintDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.ovHintDot.on {
+  background: #6ee7a8;
+  box-shadow: 0 0 6px rgba(110, 231, 168, 0.65);
+}
+.ovHintDot.off {
+  background: #d9a45b;
+}
+.ovAskForm {
+  display: flex;
+  gap: 7px;
+  align-items: flex-end;
+}
+.ovAskInput {
+  margin: 0;
+  min-height: 44px;
+  max-height: 110px;
+  resize: vertical;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  padding: 8px 10px;
+  background: rgba(5, 7, 11, 0.92);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.ovAskSubmit {
+  height: 44px;
+  padding: 0 14px;
+  flex-shrink: 0;
+}
+.ovAnswerBox {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ovAnswerMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.7rem;
+  color: #9ba6b9;
+}
+.ovDispatchedBadge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(110, 231, 168, 0.12);
+  border: 1px solid rgba(110, 231, 168, 0.34);
+  color: #7de8b2;
+  font-weight: 600;
+}
+.ovFallbackBadge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(236, 194, 126, 0.12);
+  border: 1px solid rgba(236, 194, 126, 0.34);
+  color: #f1ce8f;
+  font-weight: 600;
+}
+.ovAnswerText {
+  font-size: 0.81rem;
+  line-height: 1.48;
+  color: #e4e8f0;
+  white-space: pre-wrap;
+  max-height: 210px;
+  overflow-y: auto;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.ovAnswerText.ovAnswerError {
+  color: #f58f8f;
+  border-color: rgba(232, 92, 92, 0.32);
+  background: rgba(232, 92, 92, 0.08);
+}
+.ovAnswerNote {
+  font-size: 0.72rem;
+  color: #9aa6ba;
+}
+
+/* --- 5. Level-Up Next-Point Toast (?overlay=toast) --- */
+.ovToastPill {
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(9, 11, 17, 0.94);
+  border: 1px solid rgba(236, 194, 126, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+  color: #ebeef5;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.ovToastPill.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.ovToastLvl {
+  font-weight: 700;
+  color: #ecc27e;
+}
+.ovToastDelta {
+  color: #6ee7a8;
+  font-weight: 650;
+}
+.ovToastHint {
+  color: #93a0b6;
+  font-size: 0.74rem;
+}
+
+/* --- 6. Quiet Hideout Session Death Recap inside Audit --- */
+.sessionRecapCard {
+  margin: 12px 0 14px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(236, 194, 126, 0.22);
+}
+.srHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.srHeadLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.srTitle {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ecc27e;
+}
+.srZonePill {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cbd3e2;
+}
+.srMetrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.srMetric {
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.srMetric small {
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8f9bb0;
+}
+.srMetric b {
+  display: block;
+  margin-top: 2px;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  color: #f1f3f8;
+}
+.srMetric b.danger {
+  color: #f58686;
+}
+.srMetric b.pos {
+  color: #6ee7a8;
+}
+.srZonesRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.srDeathZoneChip {
+  font-size: 0.74rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(232, 92, 92, 0.11);
+  border: 1px solid rgba(232, 92, 92, 0.3);
+  color: #f6b0b0;
+}
+.srRecentList {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.srRecentList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.78rem;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.02);
+  color: #cdd5e3;
+}
+.srRecentTime {
+  font-size: 0.72rem;
+  color: #8c98ad;
+  font-variant-numeric: tabular-nums;
+}
+.srCorrelation {
+  font-size: 0.77rem;
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: rgba(236, 194, 126, 0.07);
+  border: 1px solid rgba(236, 194, 126, 0.22);
+  color: #ebd0a0;
+}
+.srEmptyHint {
+  font-size: 0.79rem;
+  color: #9ba6b9;
+  margin: 0;
+}
