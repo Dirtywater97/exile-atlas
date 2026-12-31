@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Exile Atlas • Path of Exile 2</title
+  ><link rel="icon" href="favicon.svg" type="image/svg+xml"
+  /><link rel="stylesheet" href="style.css?v=72"
+  /><link rel="stylesheet" href="overlay.css?v=6" />
+  <div id="hudTopBar">
+    <div id="hudTopLeft">
+      <button id="buildMedallion" data-a="toggleAside" type="button" title="Open Tactical Build Card" aria-controls="sidebar" aria-expanded="false"></button>
+    </div>
+    <header id="topbar">
+      <div class="barLeft">
+        <button class="brandBtn" data-a="goTree" title="Passive tree">
+          <svg width="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true">
+            <circle cx="24" cy="24" r="16" />
+            <path d="M6 6L24 14 42 6 34 24 42 42 24 34 6 42 14 24Z" />
+            <path
+              fill="currentColor"
+              d="M24 1L29 19 47 24 29 29 24 47 19 29 1 24 19 19Z"
+            />
+            <path fill="#121720" d="M24 14L29 24 24 34 19 24Z" />
+          </svg>
+          <span>Exile Atlas</span>
+        </button>
+        <span class="dockBrandSep" aria-hidden="true"></span>
+        <div id="findCluster" class="findCluster">
+          <div id="find">
+            <div class="findRow">
+              <input
+                type="text"
+                placeholder="Highlight passives…"
+                aria-label="Highlight passives or stats"
+                autocomplete="off"
+              />
+              <button id="findCount" class="findPill" data-a="toggleFindList" hidden title="Show matching passives list"></button>
+              <button id="findClear" class="findClear" data-a="clearSearch" hidden title="Clear highlight" aria-label="Clear search">×</button>
+            </div>
+            <div id="results" hidden></div>
+          </div>
+          <div id="powerControl" class="powerWrap">
+            <button id="powerPill" class="powerPill" data-a="togglePowerMenu" type="button" title="Ranked Node Finder &amp; Power Heatmap" aria-haspopup="dialog" aria-expanded="false">
+              <span class="powerBolt" aria-hidden="true">⚡</span><span class="powerLabel">Top</span><span class="powerCaret" aria-hidden="true">▾</span>
+            </button>
+          </div>
+          <div id="rankPopover" class="rankPopover" hidden role="dialog" aria-label="Ranked Node Finder and Power Heatmap"></div>
+        </div>
+      </div>
+      <nav></nav>
+      <div class="barRight">
+        <div id="modes" hidden></div>
+        <button id="contextBtn" data-a="context" title="AI Agent MCP bridge, build context &amp; snapshot brief"><span class="apSparkle" aria-hidden="true">✦</span>Agent</button>
+        <button data-a="builds" class="gold">Builds</button>
+        <button id="dockQuickSync" type="button" class="dockSyncBtn" data-a="quickSync" title="Sync latest PoB 2 build"><span class="syncIcon" aria-hidden="true">↻</span><span class="syncLabel">Sync</span><span class="syncDot" aria-hidden="true" hidden></span></button>
+        <div id="toolsMenuWrap" class="moreWrap"></div>
+      </div>
+    </header>
+    <button type="button" id="updatePill" hidden><span></span> · <strong></strong></button>
+  </div>
+  <main>
+    <aside id="sidebar" aria-label="Tactical Build Card"></aside>
+    <section id="map">
+      <canvas></canvas>
+      <div id="diffbar" hidden></div>
+      <div id="powerLegend" hidden aria-label="Node power heatmap legend"></div>
+      <div id="ascPicker" hidden role="menu" aria-label="Choose ascendancy"></div>
+      <div id="agentProposal" hidden role="region" aria-label="Agent build proposal"></div>
+      <div id="lootVerdict" hidden role="dialog" aria-label="Pasted item drop verdict"></div>
+      <div id="overlayLayer" hidden aria-label="Floating overlay windows"></div>
+      <div id="shareBanner" hidden role="status" aria-live="polite"></div>
+      <div id="toast" hidden role="status" aria-live="polite"></div>
+      <div id="wsPaint" role="group" aria-label="Weapon Set passive paint mode"></div>
+      <div id="controls">
+        <button data-a="undo" title="Undo">↶</button
+        ><button data-a="redo" title="Redo">↷</button
+        ><button data-a="fit">Fit</button><button data-a="out">−</button
+        ><button data-a="in">+</button>
+      </div>
+      <div id="tip"></div>
+      <div id="jewelPreview" hidden role="region" aria-label="Jewel radius"></div>
+      <div id="hover" hidden></div>
+    </section>
+    <section id="page" hidden></section>
+  </main>
+  <div id="gemTip" class="gemTip" role="tooltip" hidden></div>
+  <div id="tagTipStack" class="tagTipStack" hidden aria-live="polite"></div>
+  <div id="gearTagPopover" class="gearTagPopover" role="dialog" aria-label="Mechanic tag details" hidden></div>
+  <div id="eaTagCard" class="eaTagCard" role="dialog" aria-label="PoE 2 mechanic definition" hidden></div>
+  <dialog></dialog>
+  <script src="model.js?v=47"></script>
+  <script src="tags.js?v=7"></script>
+  <script src="masteries.js?v=2"></script>
+  <script src="map.js?v=50"></script>
+  <script src="analysis.js?v=13"></script>
+  <script src="build-context.js?v=26"></script>
+  <script src="evaluator.js?v=87"></script>
+  <script src="supports.js?v=39"></script>
+  <script src="gear-tags.js?v=4"></script>
+  <script src="gem-tags.js?v=4"></script>
+  <script src="views.js?v=70"></script>
+  <script src="exchange.js?v=26"></script>
+  <script src="character.js?v=25"></script>
+  <script src="solver.js?v=17"></script>
+  <script src="interactions-engine.js?v=13"></script>
+  <script src="playability.js?v=35"></script>
+  <script src="mod-ir.js?v=22"></script>
+  <script src="engine.js?v=53"></script>
+  <script src="optimize.js?v=40"></script>
+  <script src="bench.js?v=13"></script>
+  <script src="shortlist.js?v=13"></script>
+  <script src="compare.js?v=17"></script>
+  <script src="insights.js?v=33"></script>
+  <script src="context.js?v=14"></script>
+  <script src="research.js?v=13"></script>
+  <script src="connection.js?v=14"></script>
+  <script src="lab.js?v=20"></script>
+  <script src="bridge.js?v=21"></script>
+  <script src="folder-sync.js?v=6"></script>
+  <script src="cloud-sync.js?v=4"></script>
+  <script src="overlay.js?v=6"></script>
+  <script src="app.js?v=82"></script>
+</html>
